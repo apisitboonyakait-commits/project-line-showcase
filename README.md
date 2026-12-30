@@ -1,8 +1,8 @@
 <div align="center">
 
-# Aurelia Cove — Hotel Website, LINE LIFF Booking & Slip Verification
+# Project-Line Showcase — LINE OA, LIFF Booking & Slip Verification System
 
-A boutique coastal resort platform built with Laravel 13, LINE Messaging API, LINE LIFF, and a dedicated Python FastAPI slip verification service.
+A portfolio system built to demonstrate end-to-end **LINE Messaging API** and **LINE LIFF** workflows connected to a **Laravel 13** backoffice and a **Python FastAPI** slip verification service, using a mock boutique resort storefront (**Aurelia Cove**) to showcase real frontend-to-backend integration.
 
 ![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
@@ -15,7 +15,8 @@ A boutique coastal resort platform built with Laravel 13, LINE Messaging API, LI
 
 <br />
 
-<img src="screenshots/demo-landing.gif" alt="Aurelia Cove Landing Page Demo" width="100%" />
+<img src="screenshots/demo-landing.gif" alt="Project-Line Mockup Storefront Demo" width="100%" />
+<sub><i>Frontend mockup ("Aurelia Cove") synced with the Laravel backoffice and wired directly into the LINE OA & LIFF booking flow.</i></sub>
 
 </div>
 
@@ -34,7 +35,7 @@ A boutique coastal resort platform built with Laravel 13, LINE Messaging API, LI
 
 ## Overview & Architecture
 
-Aurelia Cove solves a practical problem for small boutique hotels: guests want to browse rooms on the web and book directly inside LINE without registering another website account, while staff need a reliable backoffice to prevent double-booking and filter fake or reused transfer slips before manual approval.
+**Project-Line** demonstrates how a business website, LINE Official Account, and operations backoffice work together in one cohesive flow. The public storefront is mocked as a coastal resort (**Aurelia Cove**) so visitors can trace how room listings, pricing, visual content, and LINE booking triggers connect from the browser into `LINE LIFF`, database room locking, Python slip screening, and admin approval.
 
 > **Showcase Repository Note:** This repository contains the application architecture, Laravel MVC + Service logic, Blade views, Python slip-verifier service, and real screenshots. Database files, test suites, `.env` secrets, and internal working notes are intentionally kept out of this public showcase.
 
@@ -44,25 +45,31 @@ Aurelia Cove solves a practical problem for small boutique hotels: guests want t
 - **Frontend:** `Blade`, `Tailwind CSS`, `Alpine.js`, `SweetAlert2`, `Vite 8`
 - **LINE Integration:** LINE Messaging API Webhook (`X-Line-Signature` verification), Rich Menu, Flex Message Carousel, and a 3-step `LINE LIFF` booking flow with a 30-minute room hold
 - **Slip Verification Service (`slip-verifier/`):** Separate `Python` + `FastAPI` + `OpenCV` + `Pillow` process for Mini-QR parsing, amount/receiver OCR, and duplicate detection via `SHA-256` and `pHash` with private slip storage
-- **Verification (in working repo):** `PHPUnit ^12.5` (57 feature tests, 1,044 assertions), `Laravel Pint`, and `Playwright` E2E lifecycle checks
+- **Verification (in working repo):** Verified with `PHPUnit ^12.5` feature tests, `Laravel Pint`, and `Playwright` E2E lifecycle checks
 
 ### Why This Architecture
 
-- **Frontend (`resources/`):** Separated into three layouts — Public Landing, Admin Backoffice, and `LINE LIFF` — backed by reusable Blade components so visual updates happen in one place without duplicating markup across pages.
+- **Frontend (`resources/`):** Separated into three layouts — Public Storefront, Admin Backoffice, and `LINE LIFF` — backed by reusable Blade components so visual updates happen in one place without duplicating markup across pages.
 - **Backend (`app/` + `routes/`):** Layered strictly as `Middleware -> FormRequest -> Controller -> Service -> Model` to keep request validation, access control, webhook verification, and booking transactions predictable and easy to extend.
 - **Isolated Slip Guard (`slip-verifier/`):** Image processing, QR decoding, and OCR run in an independent Python FastAPI service over local HTTP so heavy CV libraries stay decoupled from PHP workers, with automatic fallback to manual admin review if the service is offline.
+
+### Design System & Responsive Principles
+
+- **Unified Design Tokens:** Synthesized visual references into shared CSS tokens (`tokens.css` using `#F5EDE2` cream, `#241D18` espresso, `#8E633A` bronze, and matched serif/sans font stacks) so the web mockup, `LINE OA` Rich Menu, Flex Messages, and `LINE LIFF` share one visual identity, while the Admin console uses a focused dark theme.
+- **Multi-Context Responsive Layout:** Built mobile-first across three distinct form factors — desktop/mobile web (`375px`+), one-handed `LINE LIFF` inside the LINE app, and card/calendar views in the Admin workspace.
+- **Reusable UI & Smooth Performance:** Modularized UI elements into Blade components (`landing/`, `admin/`, `ui/`) and kept CSS transitions GPU-composited (`transform` / `opacity`) with non-blocking font loading.
 
 ### System Flow
 
 ```mermaid
 flowchart LR
-    Guest["Guest (Web / LINE)"] --> LIFF["LINE LIFF Booking"]
+    Guest["Guest (Web Mockup / LINE)"] --> LIFF["LINE LIFF Booking"]
     Guest --> OA["LINE OA Webhook"]
     LIFF --> Laravel["Laravel Core + DB Lock"]
     OA --> Laravel
     Laravel --> Python["Python FastAPI Slip Verifier"]
     Laravel --> LINE["LINE Push & Flex API"]
-    Admin["Hotel Admin"] --> Laravel
+    Admin["Backoffice Admin"] --> Laravel
 ```
 
 ### Conceptual Data Model
@@ -82,9 +89,13 @@ erDiagram
 
 ## Project Walkthrough
 
-### 1. Public Website
+### 1. Public Website (Frontend Mockup — Aurelia Cove)
 
-Bilingual (`TH` / `EN`) hospitality landing page, room catalog with 5-photo galleries and discounted pricing, journal articles, atmosphere gallery, contact page, and dynamic `sitemap.xml`.
+A bilingual (`TH` / `EN`) resort storefront mockup built to feed real content and booking traffic into the backoffice and LINE flow:
+
+- **Storefront & Sub-pages:** Landing page, room catalog with 5-photo galleries and strike-through pricing, journal articles, atmosphere gallery, contact page, and dynamic `sitemap.xml`.
+- **Backoffice-Driven Content:** Room details, prices, SEO meta tags, and landing copy/images are managed directly from the Admin Content CRUD and Visual Editor.
+- **LINE Funnel Tracking:** Booking buttons route guests straight to `LINE OA` / `LINE LIFF` while logging click-through events into Admin SEO Analytics.
 
 <img src="screenshots/01-landing-desktop.png" alt="Landing Page Desktop" width="100%" />
 
@@ -97,11 +108,11 @@ Bilingual (`TH` / `EN`) hospitality landing page, room catalog with 5-photo gall
   <tr>
     <td align="center" width="35%">
       <img src="screenshots/02-landing-mobile.png" alt="Landing Page Mobile" width="230" /><br />
-      <sub>Mobile Landing View</sub>
+      <sub><b>Mobile Responsive</b> — 375px layout tuned for mobile browsing</sub>
     </td>
     <td align="center" width="65%">
       <img src="screenshots/03-room-detail.png" alt="Room Detail Page" width="100%" /><br />
-      <sub>Room Detail — 5 Photos & Discounted Rate</sub>
+      <sub><b>Room Detail</b> — 5-photo gallery, amenities, and LINE booking CTA</sub>
     </td>
   </tr>
 </table>
@@ -110,7 +121,11 @@ Bilingual (`TH` / `EN`) hospitality landing page, room catalog with 5-photo gall
 
 ### 2. LINE OA & LINE LIFF Booking Flow
 
-Guests trigger room browsing or booking from the LINE OA Rich Menu, receive Flex Message room carousels and booking push updates, and complete reservations in a 3-step `LINE LIFF` app with a 30-minute hold timer and slip upload.
+The core LINE integration connects Messaging API webhooks, dynamic Flex Messages, and a 3-step LIFF booking app directly to Laravel inventory and Python slip screening:
+
+- **LINE OA Rich Menu & Flex Carousel:** Guests browse featured rooms directly inside LINE chat via dynamic Flex Message carousels synced from the backoffice database, plus keyword auto-replies with cooldown protection.
+- **3-Step LINE LIFF Booking:** Verifies the user via server-side LINE `id_token`, checks real-time room-unit availability, adds optional add-ons, and holds the room unit for 30 minutes inside a `DB::transaction()`.
+- **Slip Upload & Real-Time Alerts:** Guests upload transfer slips in LIFF; Laravel routes the file through `slip-verifier/`, updates booking status, notifies the Admin bell/badge, and sends status updates back via LINE Push.
 
 <img src="screenshots/demo-liff-booking.gif" alt="LINE LIFF Booking Walkthrough" width="100%" />
 
