@@ -59,11 +59,48 @@
 - **Responsive แยกตามบริบทการใช้งาน:** ออกแบบหน้าเว็บแบบ Mobile-First รองรับตั้งแต่มือถือ (`375px`) จนถึง Desktop, ออกแบบหน้า `LINE LIFF` ให้กดใช้งานมือเดียวในแอป LINE ได้ถนัด และออกแบบหลังบ้านให้สลับดูการ์ดและปฏิทินได้สะดวก
 - **แยก Component และปรับจูน Performance:** แยกองค์ประกอบหน้าจอเป็น Blade Components (`landing/`, `admin/`, `ui/`) และใช้แอนิเมชันระดับ GPU (`transform` / `opacity`) คู่กับการโหลดฟอนต์แบบไม่บล็อกหน้าเว็บ
 
+### การควบคุมความปลอดภัยและป้องกันการจองซ้อน
+
+- **ตรวจลายเซ็น Webhook และตัวตน LIFF:** ตรวจ `X-Line-Signature` ด้วย HMAC-SHA256 ก่อนรับ Webhook และตรวจ `id_token` ของ `LINE LIFF` ฝั่งเซิร์ฟเวอร์กับ LINE OAuth ทุกครั้ง
+- **กันจองห้องซ้ำ:** สร้างใบจองและล็อกเลขห้อง 30 นาทีภายใน `DB::transaction()` พร้อม `lockForUpdate()`
+- **กันสลิปซ้ำ 3 ชั้น:** เช็กซ้ำด้วย `image_sha256`, `image_phash` และ `trans_ref` คู่กับการตรวจ Mini-QR และบัญชีปลายทางผ่าน FastAPI
+- **เก็บสลิปในพื้นที่ปิด:** แยกไฟล์สลิปและรูปหลักฐานค่าเสียหายไว้นอก `public/` และเปิดดูผ่าน Route ที่ตรวจสิทธิ์ `auth:admin` เท่านั้น
+
+<details>
+<summary>ตัวอย่าง JSON Response จากบริการตรวจสลิป (POST /verify-slip)</summary>
+
+```json
+{
+  "status": "verified",
+  "is_slip": true,
+  "confidence": 95.0,
+  "amount": 3600.0,
+  "trans_ref": "DEMO-REF-0001A",
+  "sender_name": "นาย ตัวอย่าง ผู้เข้าพัก",
+  "sender_bank": "KBANK",
+  "receiver_name": "Aurelia Cove Resort",
+  "receiver_account": "xxx-x-x1234-x",
+  "transferred_at": "2026-12-30T07:15:00+07:00",
+  "image_phash": "aabbccddeeff0011",
+  "note": "พบ Mini-QR มาตรฐานธนาคารไทย, ยอดในสลิปตรงกับยอดค้าง (฿3,600.00)",
+  "signals": {
+    "mime": "image/jpeg",
+    "dimensions": [1080, 1920],
+    "qr_found": true,
+    "is_thai_bank_qr": true,
+    "keyword_hits": 4,
+    "receiver_match": "matched"
+  }
+}
+```
+
+</details>
+
 ### ภาพรวมการไหลของระบบ
 
 ```mermaid
-flowchart LR
-    Guest["ลูกค้า (หน้าเว็บ Mockup / LINE)"] --> LIFF["จองผ่าน LINE LIFF"]
+flowchart TD
+    Guest["ลูกค้า (หน้าเว็บ Mockup / LINE)"] --> LIFF["LINE LIFF Booking"]
     Guest --> OA["LINE OA Webhook"]
     LIFF --> Laravel["Laravel Core + ล็อกห้องใน DB"]
     OA --> Laravel
@@ -82,7 +119,7 @@ erDiagram
     ROOM_UNIT ||--o{ BOOKING : "ถูกจองในใบจอง"
     LINE_USER ||--o{ BOOKING : "เป็นผู้จอง"
     BOOKING ||--o{ PAYMENT_SLIP : "แนบสลิปชำระเงิน"
-    BOOKING ||--o{ ADDON_OR_CHARGE : "มีบริการเสริมหรือค่าเสียหาย"
+    BOOKING ||--o{ EXTRA_CHARGE : "มีค่าบริการเสริม"
 ```
 
 ---
@@ -127,7 +164,10 @@ erDiagram
 - **จอง 3 ขั้นตอนใน LINE LIFF:** ยืนยันตัวตนผ่าน LINE `id_token` ฝั่งเซิร์ฟเวอร์ เช็กเลขห้องว่างแบบเรียลไทม์ เลือกบริการเสริม และล็อกห้องนาน 30 นาทีใน `DB::transaction()`
 - **อัปโหลดสลิปและแจ้งเตือนทันที:** เมื่อลูกค้าส่งสลิปใน LIFF ระบบจะส่งเข้า `slip-verifier/` คัดกรองเบื้องต้น แจ้งเตือนบนกระดิ่งฝั่งแอดมิน และยิง Push แจ้งสถานะกลับเข้าแชทลูกค้า
 
-<img src="screenshots/demo-liff-booking.gif" alt="สาธิตการจองห้องผ่าน LINE LIFF" width="100%" />
+<p align="center">
+  <img src="screenshots/demo-liff-booking.gif" alt="สาธิตการจองห้องผ่าน LINE LIFF" width="320" /><br />
+  <sub><i>ตัวอย่าง Flow จองห้อง 3 ขั้นตอนผ่าน LINE LIFF บนมือถือ</i></sub>
+</p>
 
 <br />
 
@@ -502,6 +542,8 @@ project-line-showcase/
 
 ## การทดสอบ HTTPS บนเครื่องด้วย ngrok
 
+> **หมายเหตุ:** คำสั่งด้านล่างเป็นตัวอย่างขั้นตอนที่ใช้รันทดสอบบน **Repo พัฒนาหลัก** (Repo โชว์งานนี้เปิดเฉพาะโครงสร้างโค้ดและภาพประกอบ โดยตัดไฟล์ `database/` และ `.env` ออก)
+
 LINE Messaging API Webhook และ `LINE LIFF` บังคับให้ปลายทางต้องเป็น HTTPS ระหว่างพัฒนาจึงใช้ `ngrok` สร้าง URL แบบ HTTPS ชี้เข้ามาที่ `127.0.0.1:8000` เพื่อทดสอบการจองและแนบสลิปบนมือถือจริงโดยไม่ต้องเช่าโฮสต์หรือโดเมนจริง
 
 ```powershell
@@ -540,3 +582,9 @@ ngrok http 8000
 ## ลิขสิทธิ์
 
 เผยแพร่ภายใต้สัญญาอนุญาต [MIT License](LICENSE)
+
+---
+
+## ผู้พัฒนา
+
+พัฒนาโดย **Apisit Boonyakait** · GitHub: [@apisitboonyakait-commits](https://github.com/apisitboonyakait-commits)

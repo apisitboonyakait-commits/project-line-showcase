@@ -59,10 +59,47 @@ A portfolio system built to demonstrate end-to-end **LINE Messaging API** and **
 - **Multi-Context Responsive Layout:** Built mobile-first across three distinct form factors — desktop/mobile web (`375px`+), one-handed `LINE LIFF` inside the LINE app, and card/calendar views in the Admin workspace.
 - **Reusable UI & Smooth Performance:** Modularized UI elements into Blade components (`landing/`, `admin/`, `ui/`) and kept CSS transitions GPU-composited (`transform` / `opacity`) with non-blocking font loading.
 
+### Security & Concurrency Controls
+
+- **Webhook & LIFF Auth:** Verifies `X-Line-Signature` with HMAC-SHA256 on incoming webhooks and validates `LINE LIFF` `id_token` server-side against LINE OAuth.
+- **Anti Double-Booking:** Creates bookings and applies a 30-minute room-unit hold inside `DB::transaction()` with `lockForUpdate()`.
+- **3-Layer Slip Guard:** Blocks duplicate slips by `image_sha256`, `image_phash`, and `trans_ref` alongside FastAPI Mini-QR and receiver account checks.
+- **Private Slip Storage:** Stores slip images and damage evidence outside `public/` and serves previews only behind `auth:admin`.
+
+<details>
+<summary>Sample JSON Response from Slip Verifier (POST /verify-slip)</summary>
+
+```json
+{
+  "status": "verified",
+  "is_slip": true,
+  "confidence": 95.0,
+  "amount": 3600.0,
+  "trans_ref": "DEMO-REF-0001A",
+  "sender_name": "Demo Guest",
+  "sender_bank": "KBANK",
+  "receiver_name": "Aurelia Cove Resort",
+  "receiver_account": "xxx-x-x1234-x",
+  "transferred_at": "2026-12-30T07:15:00+07:00",
+  "image_phash": "aabbccddeeff0011",
+  "note": "Thai bank Mini-QR detected; slip amount matches due balance",
+  "signals": {
+    "mime": "image/jpeg",
+    "dimensions": [1080, 1920],
+    "qr_found": true,
+    "is_thai_bank_qr": true,
+    "keyword_hits": 4,
+    "receiver_match": "matched"
+  }
+}
+```
+
+</details>
+
 ### System Flow
 
 ```mermaid
-flowchart LR
+flowchart TD
     Guest["Guest (Web Mockup / LINE)"] --> LIFF["LINE LIFF Booking"]
     Guest --> OA["LINE OA Webhook"]
     LIFF --> Laravel["Laravel Core + DB Lock"]
@@ -82,7 +119,7 @@ erDiagram
     ROOM_UNIT ||--o{ BOOKING : "assigned to"
     LINE_USER ||--o{ BOOKING : "places"
     BOOKING ||--o{ PAYMENT_SLIP : "verified by"
-    BOOKING ||--o{ ADDON_OR_CHARGE : "billed with"
+    BOOKING ||--o{ EXTRA_CHARGE : "billed with"
 ```
 
 ---
@@ -127,7 +164,10 @@ The core LINE integration connects Messaging API webhooks, dynamic Flex Messages
 - **3-Step LINE LIFF Booking:** Verifies the user via server-side LINE `id_token`, checks real-time room-unit availability, adds optional add-ons, and holds the room unit for 30 minutes inside a `DB::transaction()`.
 - **Slip Upload & Real-Time Alerts:** Guests upload transfer slips in LIFF; Laravel routes the file through `slip-verifier/`, updates booking status, notifies the Admin bell/badge, and sends status updates back via LINE Push.
 
-<img src="screenshots/demo-liff-booking.gif" alt="LINE LIFF Booking Walkthrough" width="100%" />
+<p align="center">
+  <img src="screenshots/demo-liff-booking.gif" alt="LINE LIFF Booking Walkthrough" width="320" /><br />
+  <sub><i>3-step LINE LIFF booking flow on mobile</i></sub>
+</p>
 
 <br />
 
@@ -502,6 +542,8 @@ project-line-showcase/
 
 ## Local HTTPS Testing with ngrok
 
+> **Note:** The commands below reflect the setup used in the **main working repository**. This showcase repository omits `database/` and `.env` so it focuses on application architecture and code structure.
+
 LINE Messaging API Webhooks and `LINE LIFF` require an HTTPS endpoint. During local development, `ngrok` tunnels HTTPS traffic directly to `127.0.0.1:8000` so the full booking flow can be tested on a real mobile phone without renting a domain or cloud server.
 
 ```powershell
@@ -540,3 +582,9 @@ This project was designed to stay low-cost, work end-to-end on localhost, and le
 ## License
 
 Released under the [MIT License](LICENSE).
+
+---
+
+## Author
+
+Built by **Apisit Boonyakait** · GitHub: [@apisitboonyakait-commits](https://github.com/apisitboonyakait-commits)
