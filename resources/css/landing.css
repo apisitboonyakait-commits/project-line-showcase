@@ -1,0 +1,92 @@
+[x-cloak] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html:has(body.landing-body) {
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: none;
+    overflow-x: clip;
+}
+
+body.landing-body {
+    font-family: var(--font-body);
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-x pan-y;
+    min-height: 100dvh;
+}
+
+@media (max-width: 767px) {
+    body.landing-body input,
+    body.landing-body select,
+    body.landing-body textarea {
+        font-size: 16px;
+    }
+}
+
+.font-display {
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.font-article {
+    font-family: var(--font-sans);
+}
+
+/* Hero & Full-bleed Banner Stage: เต็มขอบจอซ้าย-ขวาทุกขนาดหน้าจอ (รวมถึง Ultrawide) */
+.hero-media-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Hero: เข้มทางซ้ายให้อ่านหัวข้อได้ + เข้มด้านบนให้เมนูขาวเด่นบนท้องฟ้าสว่าง */
+.hero-overlay {
+    background:
+        linear-gradient(180deg, rgba(23, 18, 15, 0.68) 0%, rgba(23, 18, 15, 0.2) 16%, rgba(23, 18, 15, 0) 28%),
+        linear-gradient(90deg, rgba(23, 18, 15, 0.76) 0%, rgba(23, 18, 15, 0.44) 40%, rgba(23, 18, 15, 0.05) 72%),
+        linear-gradient(0deg, rgba(23, 18, 15, 0.42) 0%, rgba(23, 18, 15, 0) 28%);
+}
+
+.page-hero-overlay {
+    background:
+        linear-gradient(180deg, rgba(23, 18, 15, 0.6) 0%, rgba(23, 18, 15, 0.35) 45%, rgba(23, 18, 15, 0.8) 100%);
+}
+
+.card-image-overlay {
+    background: linear-gradient(180deg, rgba(23, 18, 15, 0) 45%, rgba(23, 18, 15, 0.82) 100%);
+}
+
+/* แถบเลื่อนแนวนอนบนมือถือ (Room cards) โดยซ่อน scrollbar */
+.snap-scroller {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.snap-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *:not(.hero-reel-slide),
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .hero-reel-slide {
+        transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+}

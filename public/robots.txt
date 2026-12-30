@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /login
+Disallow: /liff
+Disallow: /webhook
+Disallow: /track
+Sitemap: /sitemap.xml

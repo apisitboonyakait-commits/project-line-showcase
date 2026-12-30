@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+    <defs>
+        <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#DFC09B"/>
+            <stop offset="50%" stop-color="#C9A67E"/>
+            <stop offset="100%" stop-color="#8E633A"/>
+        </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="14" fill="#17120F"/>
+    <rect x="3" y="3" width="58" height="58" rx="11.5" fill="none" stroke="url(#goldBorder)" stroke-width="2.5"/>
+    <path d="M32 13L18 49h5.6l3-8.2h10.8l3 8.2H46L32 13zm-3.8 22.8L32 25.2l3.8 10.6h-7.6z" fill="#FBF8F3"/>
+    <circle cx="32" cy="54" r="1.8" fill="#C9A67E"/>
+</svg>

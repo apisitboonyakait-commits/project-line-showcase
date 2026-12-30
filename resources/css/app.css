@@ -1,0 +1,19 @@
+@import './tokens.css';
+@import './landing.css';
+@import './animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.admin-dark-inputs input[type="date"],
+.admin-dark-inputs input[type="datetime-local"],
+.admin-dark-inputs input[type="time"] {
+    color-scheme: dark;
+}
+
+.admin-dark-inputs input[type="date"]::-webkit-calendar-picker-indicator,
+.admin-dark-inputs input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.9;
+}

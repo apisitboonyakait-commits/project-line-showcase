@@ -1,0 +1,395 @@
+/* Luxury Hospitality Motion System — 100% GPU-Composited (transform + opacity only) */
+
+:root {
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --gold-border: rgba(201, 166, 126, 0.78);
+    --gold-border-strong: #DFC09B;
+}
+
+/* 0. Smooth Page Entrance (ไม่ซ่อน opacity: 0 เพื่อให้ FCP / Speed Index วาดทันทีเฟรมแรก) */
+@keyframes pageSlideUp {
+    0% {
+        transform: translate3d(0, 6px, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.page-smooth-enter {
+    animation: pageSlideUp 0.45s var(--ease-luxury) both;
+}
+
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 60;
+    background: linear-gradient(90deg, #8E633A 0%, #DFC09B 60%, #FBF8F3 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* 1. Hero 6-Shot Smooth Crossfade Reel (เปลี่ยนทุก 4.5 วินาที, transition 0.55s, GPU-only, scale ต่ำคุมความคมชัด) */
+@keyframes heroPan0 {
+    0% { transform: scale(1.005) translate3d(-0.4%, 0, 0); }
+    100% { transform: scale(1.025) translate3d(0.4%, -0.2%, 0); }
+}
+@keyframes heroPan1 {
+    0% { transform: scale(1.01) translate3d(0.3%, 0.2%, 0); }
+    100% { transform: scale(1.028) translate3d(-0.3%, -0.2%, 0); }
+}
+@keyframes heroPan2 {
+    0% { transform: scale(1.025) translate3d(0.4%, -0.2%, 0); }
+    100% { transform: scale(1.005) translate3d(-0.3%, 0.2%, 0); }
+}
+@keyframes heroPan3 {
+    0% { transform: scale(1.025) translate3d(-0.3%, -0.2%, 0); }
+    100% { transform: scale(1.008) translate3d(0.4%, 0.15%, 0); }
+}
+@keyframes heroPan4 {
+    0% { transform: scale(1.008) translate3d(0.2%, -0.25%, 0); }
+    100% { transform: scale(1.026) translate3d(-0.35%, 0.2%, 0); }
+}
+@keyframes heroPan5 {
+    0% { transform: scale(1.024) translate3d(-0.35%, 0.15%, 0); }
+    100% { transform: scale(1.006) translate3d(0.35%, -0.2%, 0); }
+}
+
+.hero-reel-slide {
+    opacity: 0;
+    transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+.hero-reel-slide.is-active {
+    opacity: 1;
+}
+
+.hero-reel-slide.is-active.hero-pan-0 {
+    animation: heroPan0 5.2s linear forwards;
+}
+.hero-reel-slide.is-active.hero-pan-1 {
+    animation: heroPan1 5.2s linear forwards;
+}
+.hero-reel-slide.is-active.hero-pan-2 {
+    animation: heroPan2 5.2s linear forwards;
+}
+.hero-reel-slide.is-active.hero-pan-3 {
+    animation: heroPan3 5.2s linear forwards;
+}
+.hero-reel-slide.is-active.hero-pan-4 {
+    animation: heroPan4 5.2s linear forwards;
+}
+.hero-reel-slide.is-active.hero-pan-5 {
+    animation: heroPan5 5.2s linear forwards;
+}
+
+@keyframes heroKenBurns {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: scale(1.03) translate3d(-0.4%, -0.2%, 0);
+    }
+    100% {
+        transform: scale(1.01) translate3d(0.3%, 0.15%, 0);
+    }
+}
+
+.hero-kenburns {
+    animation: heroKenBurns 22s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* 2. Parallax Wrapper (scale ขั้นต่ำ 1.01 กันภาพเบลอจาก double-scale) */
+.parallax-media {
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.01);
+    will-change: transform;
+}
+
+/* Hero & Banner wrapper: บนจอกว้างพิเศษ (Ultrawide > 1920px) ล็อกกรอบภาพไม่ให้ถูกยืดจนแตก */
+.parallax-media-hero {
+    transform: translate3d(0, var(--parallax-y, 0px), 0);
+    will-change: transform;
+}
+
+/* 3. Ambient Gentle Float (GPU transform only) */
+@keyframes ambientFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -5px, 0);
+    }
+}
+
+.ambient-float {
+    animation: ambientFloat 4.8s ease-in-out infinite;
+    will-change: transform;
+}
+.ambient-float-delay-1 { animation-delay: 0.6s; }
+.ambient-float-delay-2 { animation-delay: 1.2s; }
+.ambient-float-delay-3 { animation-delay: 1.8s; }
+
+/* 4. Gold Shimmer Pulse (GPU opacity-only ผ่าน ::before — ไม่มี box-shadow repaint) */
+@keyframes goldGlowOpacity {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 0.65;
+    }
+}
+
+.btn-gold-pulse {
+    position: relative;
+}
+
+.btn-gold-pulse::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid #DFC09B;
+    opacity: 0.2;
+    pointer-events: none;
+    animation: goldGlowOpacity 3.2s ease-in-out infinite;
+    will-change: opacity;
+}
+
+/* 5. Hero Entrance Stagger (transform-only เพื่อไม่บัง LCP / Speed Index) */
+@keyframes luxuryGlideUp {
+    0% {
+        transform: translate3d(0, 18px, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.hero-enter {
+    animation: luxuryGlideUp 0.75s var(--ease-luxury) both;
+}
+.hero-enter-1 { animation-delay: 0ms; }
+.hero-enter-2 { animation-delay: 70ms; }
+.hero-enter-3 { animation-delay: 140ms; }
+.hero-enter-4 { animation-delay: 210ms; }
+.hero-enter-5 { animation-delay: 280ms; }
+
+/* 6. Smooth Scroll Reveal (100% GPU-composited: transform + opacity only, ไม่มี filter: blur) */
+html.js-motion [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0);
+    transition:
+        opacity 0.85s var(--ease-luxury),
+        transform 0.95s var(--ease-luxury);
+    will-change: opacity, transform;
+}
+
+html.js-motion [data-reveal="left"] {
+    transform: translate3d(-38px, 0, 0);
+}
+
+html.js-motion [data-reveal="right"] {
+    transform: translate3d(38px, 0, 0);
+}
+
+html.js-motion [data-reveal="scale"] {
+    transform: translate3d(0, 26px, 0) scale(0.94);
+}
+
+html.js-motion [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-reveal][data-delay="1"] { transition-delay: 70ms; }
+[data-reveal][data-delay="2"] { transition-delay: 150ms; }
+[data-reveal][data-delay="3"] { transition-delay: 230ms; }
+[data-reveal][data-delay="4"] { transition-delay: 310ms; }
+
+/* 7. Luxury Button Hover + Light Sheen Sweep + Arrow Glide */
+.btn-luxury {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.35s var(--ease-luxury),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.btn-luxury::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 248, 238, 0.28) 50%,
+        transparent 75%
+    );
+    transform: translateX(-125%);
+    transition: transform 0.65s var(--ease-luxury);
+    pointer-events: none;
+}
+
+.btn-luxury:hover {
+    transform: translate3d(0, -2px, 0);
+}
+
+.btn-luxury:hover::after {
+    transform: translateX(125%);
+}
+
+.btn-luxury:active {
+    transform: translate3d(0, 0, 0);
+}
+
+.btn-luxury .btn-arrow {
+    transition: transform 0.35s var(--ease-luxury);
+}
+
+.btn-luxury:hover .btn-arrow {
+    transform: translate3d(5px, 0, 0);
+}
+
+/* 8. Gold-Framed Phone Pill & LINE Gold CTA */
+.btn-gold-frame {
+    border: 1px solid var(--gold-border);
+    background: rgba(23, 18, 15, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #FBF8F3;
+    box-shadow: inset 0 0 0 1px rgba(223, 192, 155, 0.14);
+}
+
+.btn-gold-frame:hover {
+    border-color: var(--gold-border-strong);
+    background: rgba(142, 99, 58, 0.3);
+    color: #FFFFFF;
+}
+
+.btn-gold-frame-light {
+    border: 1px solid #B68A5A;
+    background: rgba(251, 248, 243, 0.92);
+    color: #241D18;
+    box-shadow: inset 0 0 0 1px rgba(182, 138, 90, 0.15);
+}
+
+.btn-gold-frame-light:hover {
+    border-color: #8E633A;
+    background: #8E633A;
+    color: #FBF8F3;
+}
+
+.btn-gold-solid {
+    border: 1px solid var(--gold-border);
+    background: linear-gradient(135deg, #241D18 0%, #3A2A1E 100%);
+    color: #FBF8F3;
+}
+
+.btn-gold-solid:hover {
+    border-color: var(--gold-border-strong);
+    background: linear-gradient(135deg, #8E633A 0%, #734F2D 100%);
+}
+
+.btn-gold-icon {
+    transition: transform 0.35s var(--ease-luxury);
+}
+
+.btn-luxury:hover .btn-gold-icon {
+    transform: rotate(-10deg) scale(1.08);
+}
+
+/* 9. Nav Link Underline Draw */
+.nav-link-luxury {
+    position: relative;
+}
+
+.nav-link-luxury::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background-color: #C9A67E;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s var(--ease-luxury);
+}
+
+.nav-link-luxury:hover::after,
+.nav-link-luxury.is-active::after {
+    transform: scaleX(1);
+}
+
+/* 10. Luxury Card Lift & Image Glide */
+.card-luxury {
+    transition:
+        transform 0.45s var(--ease-luxury),
+        border-color 0.35s ease;
+}
+
+.card-luxury:hover {
+    transform: translate3d(0, -6px, 0);
+    border-color: rgba(142, 99, 58, 0.4);
+}
+
+.card-luxury img {
+    transition: transform 0.75s var(--ease-luxury);
+}
+
+.card-luxury:hover img {
+    transform: scale(1.06);
+}
+
+/* 11. Feature Icon Subtle Lift */
+.feature-item {
+    transition: transform 0.35s var(--ease-luxury), color 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translate3d(0, -3px, 0);
+    color: #8E633A;
+}
+
+/* 12. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .page-smooth-enter,
+    .hero-kenburns,
+    .hero-reel-slide.is-active,
+    .hero-enter,
+    .ambient-float,
+    .btn-gold-pulse::before {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .parallax-media {
+        transform: none !important;
+    }
+
+    .scroll-progress-bar {
+        display: none;
+    }
+
+    html.js-motion [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .btn-luxury::after {
+        display: none;
+    }
+}

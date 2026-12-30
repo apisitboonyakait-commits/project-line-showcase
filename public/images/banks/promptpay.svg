@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="24" fill="#003B71"/>
+  <rect x="26" y="28" width="68" height="44" rx="10" fill="#FFFFFF" fill-opacity="0.95"/>
+  <text x="60" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#003B71">QR</text>
+  <text x="60" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF" letter-spacing="0.8">PromptPay</text>
+</svg>

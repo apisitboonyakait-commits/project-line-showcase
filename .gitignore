@@ -1,0 +1,68 @@
+# OS, Logs & Temp
+*.log
+.DS_Store
+Thumbs.db
+
+# Secrets, Database & Ngrok
+.env
+.env.*
+!.env.example
+/database/
+*.sqlite*
+*.db*
+*.ngrok*
+ngrok.yml
+
+# Runtime Storage & Uploaded Media
+/storage/
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Internal Docs, AI Configs & Showcase Notes
+/.agents/
+/docs/
+AGENTS.md
+CLAUDE.md
+CHANGELOG.md
+repo.md
+boost.json
+slip-verifier/README.md
+
+# Tests, Test Configs & Temporary Captures
+tests/
+phpunit.xml
+playwright.config.mjs
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/
+.phpunit.result.cache
+/.phpunit.cache/
+.pytest_cache/
+/line-screen/
+
+# Dependencies, Build Artifacts & Caches
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/fonts-manifest.dev.json
+/public/storage
+__pycache__/
+.venv/
+venv/
+*.py[cod]
+.phpactor.json
+/auth.json
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+
+# IDE & GitHub Workflows
+/.vscode/
+/.idea/
+/.cursor/
+/.codex/
+/.nova/
+/.zed/
+/.github/
