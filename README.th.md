@@ -185,16 +185,39 @@ erDiagram
 
 ### 3. ระบบหลังบ้านผู้ดูแลระบบ
 
-หน้าจัดการโทนมืดสำหรับดูภาพรวม KPI และอัตราเข้าพัก จัดการใบจองแบบการ์ดห้องและปฏิทิน ตรวจสลิปที่ผ่านการคัดกรองจาก Python เพิ่มค่าบริการเสริมหรือค่าเสียหาย ย้ายเลขห้อง จัดการบัญชีรับโอน ดูสถิติ SEO และแก้ไขหน้าแรกแบบ Visual
+หน้าจัดการโทนมืดสำหรับดูแลงานประจำวันของโรงแรมแบบครบจบในที่เดียว โดยแบ่งหน้าที่แต่ละหน้าชัดเจน:
 
-<img src="screenshots/17-admin-dashboard.png" alt="หน้าแดชบอร์ดหลังบ้าน" width="100%" />
+- **แดชบอร์ดภาพรวม:** สรุปยอดจอง อัตราเข้าพัก รายได้ และแจ้งเตือนสลิปรอตรวจในหน้าเดียว
+- **จัดการการจองและตรวจสลิป:** สลับดูแบบการ์ดเลขห้องหรือปฏิทิน ตรวจผลคัดกรองสลิปจาก Python (QR, OCR, กันสลิปซ้ำ) เพิ่มค่าบริการเสริมหรือค่าเสียหาย ย้ายเลขห้อง และกดเช็กเอาต์
+- **วิเคราะห์ SEO และทราฟฟิก:** ดูยอดเข้าชมรายวัน แหล่งที่มา และยอดคลิกปุ่มจองผ่าน LINE พร้อมกรองช่วงวัน ส่งออก CSV และแก้ Meta SEO รายหน้าได้ทันที
+- **แก้ไขหน้าแรกแบบ Visual:** คลิกแก้ข้อความไทย-อังกฤษและเปลี่ยนรูปภาพบนหน้าเว็บตัวอย่างได้โดยตรงโดยไม่ต้องแก้โค้ด
+- **บริการเสริมและบัญชีรับโอน:** ตั้งค่ารายการเสริมที่เปิดขายใน `LINE LIFF` และบัญชีธนาคารปลายทางที่ระบบ Python ใช้ตรวจสลิป
 
-<br />
-
-<img src="screenshots/21-admin-slip-verification.png" alt="หน้าตรวจสอบสลิปโอนเงิน" width="100%" />
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/17-admin-dashboard.png" alt="หน้าแดชบอร์ดหลังบ้าน" width="100%" /><br />
+      <sub><b>แดชบอร์ดภาพรวม</b> — ดู KPI รายได้ อัตราเข้าพัก และรายการรอตรวจ</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/21-admin-slip-verification.png" alt="หน้าตรวจสอบสลิปโอนเงิน" width="100%" /><br />
+      <sub><b>ตรวจสลิปโอนเงิน</b> — แสดงผลคัดกรอง QR/OCR จาก Python ก่อนแอดมินอนุมัติ</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/27-admin-seo-analytics.png" alt="สถิติ SEO และการส่งออก CSV" width="100%" /><br />
+      <sub><b>สถิติ SEO</b> — ติดตามยอดเข้าชม คลิก LINE แก้ Meta รายหน้า และส่งออก CSV</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/28-admin-visual-editor.png" alt="ตัวแก้ไขหน้าแรกแบบ Visual" width="100%" /><br />
+      <sub><b>แก้ไขหน้าแรกแบบ Visual</b> — คลิกแก้ข้อความไทย-อังกฤษและรูปภาพบนหน้าตัวอย่างทันที</sub>
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary>ดูภาพหน้าจอหลังบ้านทั้งหมด (เพิ่มเติมอีก 11 ภาพ)</summary>
+<summary>ดูภาพหน้าจอหลังบ้านเพิ่มเติม (อีก 9 ภาพ)</summary>
 
 <br />
 
@@ -202,57 +225,47 @@ erDiagram
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/16-admin-login.png" alt="หน้าเข้าสู่ระบบหลังบ้าน" width="100%" /><br />
-      <sub>หน้าเข้าสู่ระบบผู้ดูแล</sub>
+      <sub><b>หน้าเข้าสู่ระบบ</b> — แยก Guard ผู้ดูแลพร้อมจำกัดจำนวนครั้งการล็อกอิน</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/18-admin-bookings-cards.png" alt="มุมมองการ์ดเลขห้อง" width="100%" /><br />
-      <sub>รายการจองแบบการ์ดเลขห้อง</sub>
+      <sub><b>รายการจองแบบการ์ด</b> — เช็กสถานะว่าง/เข้าพักของแต่ละเลขห้องได้ทันที</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/19-admin-bookings-calendar.png" alt="มุมมองปฏิทินรายห้อง" width="100%" /><br />
-      <sub>รายการจองแบบปฏิทิน</sub>
+      <sub><b>รายการจองแบบปฏิทิน</b> — ดูตารางวันเข้าพักรายห้องพร้อมบล็อกวันปิดซ่อม</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/20-admin-booking-modal-invoice.png" alt="หน้าต่างรายละเอียดใบจองและใบแจ้งยอด" width="100%" /><br />
-      <sub>รายละเอียดใบจองและใบแจ้งยอด</sub>
+      <sub><b>รายละเอียดใบจองและใบแจ้งยอด</b> — ดูยอดชำระ สถานะ และประวัติการแก้ไข</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/22-admin-modal-damage-charges.png" alt="บันทึกบริการเสริมและค่าเสียหาย" width="100%" /><br />
-      <sub>บันทึกบริการเสริมและค่าเสียหาย</sub>
+      <sub><b>บริการเสริมและค่าเสียหาย</b> — เพิ่มรายการค่าใช้จ่ายพร้อมแนบรูปหลักฐาน</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/23-admin-modal-move-room.png" alt="หน้าต่างย้ายเลขห้อง" width="100%" /><br />
-      <sub>ย้ายเลขห้องพัก</sub>
+      <sub><b>ย้ายเลขห้องพัก</b> — สลับเลขห้องให้ผู้เข้าพักพร้อมเช็กห้องว่างอัตโนมัติ</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/24-admin-checkout-complete.png" alt="บันทึกเช็กเอาต์เสร็จสิ้น" width="100%" /><br />
-      <sub>บันทึกเช็กเอาต์สำเร็จ</sub>
+      <sub><b>บันทึกเช็กเอาต์</b> — ปิดใบจอง คืนห้องว่าง และส่งข้อความขอบคุณเข้า LINE</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/25-admin-addons.png" alt="จัดการแค็ตตาล็อกบริการเสริม" width="100%" /><br />
-      <sub>จัดการบริการเสริม</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/26-admin-bank-accounts.png" alt="จัดการบัญชีรับโอน" width="100%" /><br />
-      <sub>จัดการบัญชีธนาคารรับโอน</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/27-admin-seo-analytics.png" alt="สถิติ SEO และการส่งออก CSV" width="100%" /><br />
-      <sub>สถิติ SEO และส่งออก CSV</sub>
+      <sub><b>จัดการบริการเสริม</b> — เพิ่ม แก้ไข และเปิดปิดการแสดงผลบน LINE LIFF</sub>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="screenshots/28-admin-visual-editor.png" alt="ตัวแก้ไขหน้าแรกแบบ Visual" width="100%" /><br />
-      <sub>แก้ไขหน้าแรกแบบ Visual</sub>
+      <img src="screenshots/26-admin-bank-accounts.png" alt="จัดการบัญชีรับโอน" width="50%" /><br />
+      <sub><b>บัญชีธนาคารรับโอน</b> — ตั้งค่าบัญชีปลายทางสำหรับแสดงใน LIFF และตรวจสลิป</sub>
     </td>
   </tr>
 </table>

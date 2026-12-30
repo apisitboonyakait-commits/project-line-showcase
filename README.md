@@ -185,16 +185,39 @@ Guests trigger room browsing or booking from the LINE OA Rich Menu, receive Flex
 
 ### 3. Admin Backoffice
 
-Dark-themed operations console covering KPI & occupancy overview, room-unit cards and calendar views, Python slip pre-check review, damage/add-on billing, room moves, bank accounts, SEO analytics, and a live visual landing editor.
+Dark-themed operations console designed for day-to-day hotel workflows without digging through raw database records:
 
-<img src="screenshots/17-admin-dashboard.png" alt="Admin Dashboard" width="100%" />
+- **Dashboard:** Summarizes occupancy rates, revenue KPIs, and unread booking/slip alerts on one screen.
+- **Bookings & Slip Verification:** Switches between room-unit cards and calendar views, reviews Python pre-checked slips (QR, OCR, duplicate hash), adds damage or extra charges, moves room units, and completes check-out.
+- **SEO Analytics:** Tracks daily traffic, referrers, and LINE booking click-throughs with date filters, CSV export, and per-page Meta SEO editing.
+- **Visual Landing Editor:** Edits bilingual (`TH` / `EN`) landing copy and swaps resort images directly on a live preview without touching code.
+- **Add-ons & Bank Accounts:** Manages stay add-ons and receiving bank accounts synced to both `LINE LIFF` and the Python slip receiver check.
 
-<br />
-
-<img src="screenshots/21-admin-slip-verification.png" alt="Admin Slip Verification" width="100%" />
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/17-admin-dashboard.png" alt="Admin Dashboard" width="100%" /><br />
+      <sub><b>Dashboard</b> — Daily KPIs, occupancy matrix, and alert queue</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/21-admin-slip-verification.png" alt="Admin Slip Verification" width="100%" /><br />
+      <sub><b>Slip Verification</b> — Python QR/OCR pre-check before admin approval</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/27-admin-seo-analytics.png" alt="Admin SEO Analytics" width="100%" /><br />
+      <sub><b>SEO Analytics</b> — Page traffic, LINE click tracking, Meta editor, and CSV export</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/28-admin-visual-editor.png" alt="Admin Visual Editor" width="100%" /><br />
+      <sub><b>Visual Landing Editor</b> — Click-to-edit TH/EN text and images on live preview</sub>
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary>View All Admin Backoffice Screens (11 more images)</summary>
+<summary>View More Admin Backoffice Screens (9 more images)</summary>
 
 <br />
 
@@ -202,57 +225,47 @@ Dark-themed operations console covering KPI & occupancy overview, room-unit card
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/16-admin-login.png" alt="Admin Login" width="100%" /><br />
-      <sub>Admin Login</sub>
+      <sub><b>Admin Login</b> — Dedicated admin guard with rate-limited login</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/18-admin-bookings-cards.png" alt="Admin Bookings Cards" width="100%" /><br />
-      <sub>Bookings — Room Unit Cards</sub>
+      <sub><b>Bookings (Cards)</b> — Real-time room-unit status across all floors</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/19-admin-bookings-calendar.png" alt="Admin Bookings Calendar" width="100%" /><br />
-      <sub>Bookings — Calendar View</sub>
+      <sub><b>Bookings (Calendar)</b> — Date timeline per room unit with maintenance blocks</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/20-admin-booking-modal-invoice.png" alt="Admin Booking Invoice Modal" width="100%" /><br />
-      <sub>Booking Detail & Invoice Modal</sub>
+      <sub><b>Booking Detail & Invoice</b> — Payment breakdown, status transitions, and history</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/22-admin-modal-damage-charges.png" alt="Admin Damage Charges Modal" width="100%" /><br />
-      <sub>Add-ons & Damage Charges</sub>
+      <sub><b>Add-ons & Damage Charges</b> — Record extra items or damage fees with evidence photos</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/23-admin-modal-move-room.png" alt="Admin Move Room Modal" width="100%" /><br />
-      <sub>Move Room Unit</sub>
+      <sub><b>Move Room Unit</b> — Reassign guests to another available room unit safely</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/24-admin-checkout-complete.png" alt="Admin Checkout Complete" width="100%" /><br />
-      <sub>Checkout Completion</sub>
+      <sub><b>Checkout Completion</b> — Finalize stay and trigger thank-you LINE push</sub>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/25-admin-addons.png" alt="Admin Add-ons Management" width="100%" /><br />
-      <sub>Add-ons Catalog</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/26-admin-bank-accounts.png" alt="Admin Bank Accounts" width="100%" /><br />
-      <sub>Receiving Bank Accounts</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/27-admin-seo-analytics.png" alt="Admin SEO Analytics" width="100%" /><br />
-      <sub>SEO Analytics & CSV Export</sub>
+      <sub><b>Add-ons Catalog</b> — Manage extra services and toggle visibility in LINE LIFF</sub>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="screenshots/28-admin-visual-editor.png" alt="Admin Visual Editor" width="100%" /><br />
-      <sub>Visual Landing Page Editor</sub>
+      <img src="screenshots/26-admin-bank-accounts.png" alt="Admin Bank Accounts" width="50%" /><br />
+      <sub><b>Bank Accounts</b> — Configure receiving accounts shown in LIFF and checked by Python</sub>
     </td>
   </tr>
 </table>
